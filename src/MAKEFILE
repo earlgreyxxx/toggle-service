@@ -1,0 +1,62 @@
+#
+# MAKEFILE
+#
+
+TARGETNAME=ToggleService
+
+#ターゲットのタイプ(exe or lib or dll)
+TARGETTYPE=exe
+
+#UNICODE=/DUNICODE /D_UNICODE
+#INCLUDEDIR=/Idirectory\path
+
+WINDOWSLIB=kernel32.lib user32.lib shell32.lib advapi32.lib
+
+#出力先
+OBJDIR=/Fo$(OUTDIR)\ 
+PDBDIR=/Fd$(OUTDIR)\ 
+
+!IFNDEF DEBUG
+CRTFLAG=/MD
+OUTDIR=.\Release
+!ELSE
+ASM=/FAs /Fa$(OUTDIR)\ 
+CRTFLAG=/MDd
+OUTDIR=.\Debug
+DEBUGFLAG=/D_DEBUG /DDEBUG /Zi
+DEBUGLINKFLAG=/DEBUG /PDB:$(OUTDIR)\$(TARGETNAME).pdb /ILK:$(OUTDIR)\$(TARGETNAME).ilk
+!ENDIF
+
+#各ツールフラグ
+CPPFLAGS=/nologo /c /EHsc $(UNICODE) $(CRTFLAG) $(OBJDIR) $(PDBDIR) $(ASM) $(INCLUDEDIR) $(DEBUGFLAG) 
+LINKFLAGS=/nologo $(DEBUGLINKFLAG) $(WINDOWSLIB)
+ARFLAGS=
+
+##設定ここまで##################################
+TARGET=$(OUTDIR)\$(TARGETNAME).$(TARGETTYPE)
+
+LINK32=link.exe
+CPP=cl.exe
+AR=lib.exe
+RC=rc.exe
+
+LIBS=
+OBJS=$(OUTDIR)\*.obj $(OUTDIR)\resource.res
+
+ALL : $(OUTDIR) $(TARGET)
+
+CLEAN :
+	-@erase /Q $(OUTDIR)\*.*
+	-@rd $(OUTDIR)
+
+$(OUTDIR) :
+	if not exist $(OUTDIR)\$(NULL) mkdir $(OUTDIR)\
+
+$(TARGET) : $(OBJS)
+	$(LINK32) $(LINKFLAGS) /OUT:$@ $**
+
+$(OUTDIR)\resource.res : 
+	$(RC) /nologo /fo $@ resource.rc
+
+.cpp{$(OUTDIR)}.obj : 
+	$(CPP) $(CPPFLAGS) $<

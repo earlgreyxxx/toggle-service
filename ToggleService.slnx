@@ -3,5 +3,5 @@
     <Platform Name="x64" />
     <Platform Name="x86" />
   </Configurations>
-  <Project Path="ToggleService.vcxproj" />
+  <Project Path="ToggleService.vcxproj" Id="ad97a6f3-4958-4d4b-b906-12afc0079ff0" />
 </Solution>
