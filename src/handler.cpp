@@ -1,4 +1,5 @@
 #include <windows.h>
+#include <strsafe.h>
 #include <string>
 #include <fstream>
 #include <vector>
@@ -6,7 +7,6 @@
 #include "define.h"
 #include "function.h"
 #include "resource.h"
-
 
 using namespace std;
 
@@ -85,7 +85,7 @@ BOOL TrayMessage(HWND hWnd, DWORD dwMessage, UINT uID, int iconID, PCSTR pszTip)
     tnd.hIcon       = hIcon;
 
     if(pszTip)
-     lstrcpyn(tnd.szTip, pszTip, sizeof(tnd.szTip) / 2);
+      StringCchCopy(tnd.szTip, sizeof(tnd.szTip), pszTip);
     else
      tnd.szTip[0] = '\0';
 
@@ -100,7 +100,7 @@ BOOL TrayMessage2(HWND hWnd,UINT uID, int iconID,const char* title,const char* d
 {
     BOOL           res;
     HICON          hIcon = NULL;
-    NOTIFYICONDATA tnd;
+    NOTIFYICONDATA tnd{};
     UINT flag = 0;
 
     if(iconID == NULL)
@@ -122,12 +122,12 @@ BOOL TrayMessage2(HWND hWnd,UINT uID, int iconID,const char* title,const char* d
     tnd.dwInfoFlags = NIIF_INFO;
 
     if(desc)
-     lstrcpyn(tnd.szInfo, desc, sizeof(tnd.szInfo));
+     StringCchCopy(tnd.szInfo, sizeof(tnd.szInfo), desc);
     else
      tnd.szInfo[0] = '\0';
 
     if(title)
-      lstrcpyn(tnd.szInfoTitle, title, sizeof(tnd.szInfoTitle));
+      StringCchCopy(tnd.szInfoTitle, sizeof(tnd.szInfoTitle), title);
     else
       tnd.szInfoTitle[0] = '\0';
 

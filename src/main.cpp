@@ -1,6 +1,5 @@
 //---------------------------------------------------------------------------
 #include <windows.h>
-#pragma hdrstop
 
 #include "define.h"
 #include "function.h"
@@ -9,18 +8,22 @@
 HINSTANCE g_hInstance = NULL;
 SC_HANDLE hscManDB = NULL;
 
-int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine, int nCmdShow)
-{
+int WINAPI WinMain(
+  _In_ HINSTANCE hInstance,
+  _In_opt_ HINSTANCE hPrevInstance,
+  _In_ LPSTR lpCmdLine,
+  _In_ int nCmdShow
+) {
   g_hInstance = hInstance;
 
   hscManDB = OpenSCManager(NULL,SERVICES_ACTIVE_DATABASE,SC_MANAGER_ALL_ACCESS);
   if(hscManDB == NULL)
-    {
-      MessageBox(NULL,EERROR_SERVICE_OPEN,NULL,MB_OK);
-      return false;
-    }
+  {
+    MessageBox(NULL,EERROR_SERVICE_OPEN,NULL,MB_OK);
+    return false;
+  }
   
-  WNDCLASS wc;
+  WNDCLASS wc{};
   wc.style = NULL;
   wc.lpfnWndProc = WndProc;
   wc.cbClsExtra = 0;
@@ -50,11 +53,6 @@ int WINAPI WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLine
   
   if(hwnd == NULL)
     return 0;
-
-
-  
-  //ShowWindow(hwnd, SW_HIDE);
-  //UpdateWindow(hwnd);
   
   MSG msg;
   while(GetMessage(&msg, NULL, 0, 0))
